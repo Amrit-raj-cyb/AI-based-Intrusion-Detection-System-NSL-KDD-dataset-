@@ -162,9 +162,9 @@ This project is for **educational purposes** as part of an Ethical Hacking cours
 
 ## 👤 Author
 
-**[Your Name]**  
-B.Tech — [Your Branch]  
-[Your College Name]  
+**Amrit Raj**  
+Int.MTech CSE(Cybersecurity)  
+VIT Bhopal University
 
 ---
 
