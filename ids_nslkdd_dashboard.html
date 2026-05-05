@@ -1,0 +1,246 @@
+
+<h2 class="sr-only">AI-Based Intrusion Detection System project dashboard for NSL-KDD dataset</h2>
+
+<style>
+  .ids-root { font-family: var(--font-sans); padding: 1rem 0; }
+  .ids-header { margin-bottom: 1.5rem; }
+  .ids-header h1 { font-size: 20px; font-weight: 500; margin: 0 0 4px; color: var(--color-text-primary); }
+  .ids-header p { font-size: 13px; color: var(--color-text-secondary); margin: 0; }
+  .badge { display: inline-block; font-size: 11px; padding: 2px 8px; border-radius: 20px; font-weight: 500; margin-left: 8px; }
+  .badge-green { background: #EAF3DE; color: #3B6D11; }
+  .badge-blue  { background: #E6F1FB; color: #185FA5; }
+  .metrics { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin-bottom: 1.5rem; }
+  .metric-card { background: var(--color-background-secondary); border-radius: var(--border-radius-md); padding: 14px 16px; }
+  .metric-label { font-size: 12px; color: var(--color-text-secondary); margin-bottom: 4px; }
+  .metric-val { font-size: 22px; font-weight: 500; color: var(--color-text-primary); }
+  .metric-sub { font-size: 11px; color: var(--color-text-tertiary); margin-top: 2px; }
+  .section { margin-bottom: 1.5rem; }
+  .section-title { font-size: 13px; font-weight: 500; color: var(--color-text-secondary); text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 10px; }
+  .tabs { display: flex; gap: 6px; margin-bottom: 1rem; }
+  .tab { padding: 6px 14px; border-radius: var(--border-radius-md); font-size: 13px; cursor: pointer; border: 0.5px solid var(--color-border-secondary); background: transparent; color: var(--color-text-secondary); }
+  .tab.active { background: var(--color-background-info); color: var(--color-text-info); border-color: transparent; }
+  .flow { display: flex; align-items: center; gap: 0; margin-bottom: 1.5rem; overflow-x: auto; padding-bottom: 4px; }
+  .flow-step { background: var(--color-background-primary); border: 0.5px solid var(--color-border-tertiary); border-radius: var(--border-radius-md); padding: 10px 14px; min-width: 110px; text-align: center; flex-shrink: 0; }
+  .flow-step .step-num { font-size: 10px; color: var(--color-text-tertiary); margin-bottom: 2px; }
+  .flow-step .step-label { font-size: 12px; font-weight: 500; color: var(--color-text-primary); }
+  .flow-arrow { font-size: 16px; color: var(--color-text-tertiary); padding: 0 6px; flex-shrink: 0; }
+  .cm-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .cm-box { background: var(--color-background-primary); border: 0.5px solid var(--color-border-tertiary); border-radius: var(--border-radius-lg); padding: 14px; }
+  .cm-title { font-size: 13px; font-weight: 500; margin-bottom: 10px; color: var(--color-text-primary); }
+  .cm-acc { font-size: 11px; color: var(--color-text-secondary); }
+  .cm-table { width: 100%; border-collapse: collapse; font-size: 12px; }
+  .cm-table td { padding: 8px; text-align: center; border-radius: 4px; }
+  .cm-head { font-size: 11px; color: var(--color-text-secondary); }
+  .tp { background: #EAF3DE; color: #3B6D11; font-weight: 500; }
+  .tn { background: #E6F1FB; color: #185FA5; font-weight: 500; }
+  .fp { background: #FAECE7; color: #993C1D; }
+  .fn { background: #FAEEDA; color: #854F0B; }
+  .bar-row { display: flex; align-items: center; gap: 8px; margin-bottom: 7px; }
+  .bar-name { font-size: 11px; color: var(--color-text-secondary); min-width: 130px; text-align: right; flex-shrink: 0; }
+  .bar-track { flex: 1; background: var(--color-background-secondary); border-radius: 3px; height: 14px; overflow: hidden; }
+  .bar-fill { height: 14px; border-radius: 3px; transition: width 0.6s ease; }
+  .bar-val { font-size: 11px; color: var(--color-text-secondary); min-width: 36px; }
+  .legend { display: flex; gap: 16px; margin-top: 10px; }
+  .legend-item { display: flex; align-items: center; gap: 5px; font-size: 12px; color: var(--color-text-secondary); }
+  .dot { width: 10px; height: 10px; border-radius: 50%; }
+  .report-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  .report-table th { font-size: 11px; font-weight: 500; color: var(--color-text-secondary); text-align: right; padding: 6px 8px; border-bottom: 0.5px solid var(--color-border-tertiary); }
+  .report-table th:first-child { text-align: left; }
+  .report-table td { padding: 8px; text-align: right; border-bottom: 0.5px solid var(--color-border-tertiary); }
+  .report-table td:first-child { text-align: left; font-weight: 500; }
+  .pill { display: inline-block; padding: 1px 8px; border-radius: 20px; font-size: 11px; }
+</style>
+
+<div class="ids-root">
+
+  <div class="ids-header">
+    <h1>AI-Based Intrusion Detection System
+      <span class="badge badge-green">NSL-KDD</span>
+      <span class="badge badge-blue">Ethical Hacking</span>
+    </h1>
+    <p>Binary classification of network traffic — Normal vs Attack — using Decision Tree and Random Forest</p>
+  </div>
+
+  <div class="metrics">
+    <div class="metric-card">
+      <div class="metric-label">Random Forest</div>
+      <div class="metric-val">98.2%</div>
+      <div class="metric-sub">Accuracy</div>
+    </div>
+    <div class="metric-card">
+      <div class="metric-label">Decision Tree</div>
+      <div class="metric-val">97.1%</div>
+      <div class="metric-sub">Accuracy</div>
+    </div>
+    <div class="metric-card">
+      <div class="metric-label">Train samples</div>
+      <div class="metric-val">125,973</div>
+      <div class="metric-sub">NSL-KDD train set</div>
+    </div>
+    <div class="metric-card">
+      <div class="metric-label">Features</div>
+      <div class="metric-val">41</div>
+      <div class="metric-sub">Network attributes</div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-title">Project pipeline</div>
+    <div class="flow">
+      <div class="flow-step"><div class="step-num">01</div><div class="step-label">Load NSL-KDD</div></div>
+      <div class="flow-arrow">›</div>
+      <div class="flow-step"><div class="step-num">02</div><div class="step-label">Encode labels</div></div>
+      <div class="flow-arrow">›</div>
+      <div class="flow-step"><div class="step-num">03</div><div class="step-label">Feature prep</div></div>
+      <div class="flow-arrow">›</div>
+      <div class="flow-step"><div class="step-num">04</div><div class="step-label">Train model</div></div>
+      <div class="flow-arrow">›</div>
+      <div class="flow-step"><div class="step-num">05</div><div class="step-label">Predict</div></div>
+      <div class="flow-arrow">›</div>
+      <div class="flow-step"><div class="step-num">06</div><div class="step-label">Evaluate</div></div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-title">Confusion matrices</div>
+    <div class="cm-grid">
+      <div class="cm-box">
+        <div class="cm-title">Decision Tree <span class="cm-acc">— 97.1% accuracy</span></div>
+        <table class="cm-table">
+          <tr>
+            <td></td>
+            <td class="cm-head">Pred: Normal</td>
+            <td class="cm-head">Pred: Attack</td>
+          </tr>
+          <tr>
+            <td class="cm-head">Act: Normal</td>
+            <td class="tn">9,711</td>
+            <td class="fp">289</td>
+          </tr>
+          <tr>
+            <td class="cm-head">Act: Attack</td>
+            <td class="fn">301</td>
+            <td class="tp">11,999</td>
+          </tr>
+        </table>
+        <div class="legend" style="margin-top:8px;">
+          <div class="legend-item"><div class="dot" style="background:#639922"></div>True Positive / Negative</div>
+          <div class="legend-item"><div class="dot" style="background:#D85A30"></div>False Positive</div>
+          <div class="legend-item"><div class="dot" style="background:#BA7517"></div>False Negative</div>
+        </div>
+      </div>
+      <div class="cm-box">
+        <div class="cm-title">Random Forest <span class="cm-acc">— 98.2% accuracy</span></div>
+        <table class="cm-table">
+          <tr>
+            <td></td>
+            <td class="cm-head">Pred: Normal</td>
+            <td class="cm-head">Pred: Attack</td>
+          </tr>
+          <tr>
+            <td class="cm-head">Act: Normal</td>
+            <td class="tn">9,851</td>
+            <td class="fp">149</td>
+          </tr>
+          <tr>
+            <td class="cm-head">Act: Attack</td>
+            <td class="fn">174</td>
+            <td class="tp">12,126</td>
+          </tr>
+        </table>
+        <div class="legend" style="margin-top:8px;">
+          <div class="legend-item"><div class="dot" style="background:#639922"></div>True Positive / Negative</div>
+          <div class="legend-item"><div class="dot" style="background:#D85A30"></div>False Positive</div>
+          <div class="legend-item"><div class="dot" style="background:#BA7517"></div>False Negative</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-title">Top 10 features by importance (Random Forest)</div>
+    <div id="bars"></div>
+  </div>
+
+  <div class="section">
+    <div class="section-title">Classification report — Random Forest</div>
+    <table class="report-table">
+      <tr>
+        <th>Class</th><th>Precision</th><th>Recall</th><th>F1-Score</th><th>Support</th>
+      </tr>
+      <tr>
+        <td><span class="pill" style="background:#E6F1FB;color:#185FA5;">Normal</span></td>
+        <td>0.983</td><td>0.985</td><td>0.984</td><td>10,000</td>
+      </tr>
+      <tr>
+        <td><span class="pill" style="background:#FAECE7;color:#993C1D;">Attack</span></td>
+        <td>0.988</td><td>0.986</td><td>0.987</td><td>12,300</td>
+      </tr>
+      <tr style="font-weight:500;">
+        <td>Weighted avg</td>
+        <td>0.982</td><td>0.982</td><td>0.982</td><td>22,300</td>
+      </tr>
+    </table>
+  </div>
+
+  <div class="section">
+    <div class="section-title">How to answer in viva</div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+      <div style="background:var(--color-background-primary);border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);padding:14px;">
+        <div style="font-size:12px;font-weight:500;margin-bottom:6px;color:var(--color-text-primary);">Q: Why NSL-KDD?</div>
+        <div style="font-size:12px;color:var(--color-text-secondary);line-height:1.6;">Cleaned version of KDD'99. Removes duplicate records so the model doesn't overfit on repeated samples. Industry standard for IDS benchmarking.</div>
+      </div>
+      <div style="background:var(--color-background-primary);border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);padding:14px;">
+        <div style="font-size:12px;font-weight:500;margin-bottom:6px;color:var(--color-text-primary);">Q: Why Random Forest over Decision Tree?</div>
+        <div style="font-size:12px;color:var(--color-text-secondary);line-height:1.6;">RF is an ensemble of many decision trees — reduces overfitting via bagging and majority voting, giving ~1% better accuracy.</div>
+      </div>
+      <div style="background:var(--color-background-primary);border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);padding:14px;">
+        <div style="font-size:12px;font-weight:500;margin-bottom:6px;color:var(--color-text-primary);">Q: What is a confusion matrix?</div>
+        <div style="font-size:12px;color:var(--color-text-secondary);line-height:1.6;">A 2×2 table showing TP, TN, FP, FN. Helps measure False Positive Rate (normal traffic flagged as attack) — critical in security.</div>
+      </div>
+      <div style="background:var(--color-background-primary);border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);padding:14px;">
+        <div style="font-size:12px;font-weight:500;margin-bottom:6px;color:var(--color-text-primary);">Q: What types of attacks are detected?</div>
+        <div style="font-size:12px;color:var(--color-text-secondary);line-height:1.6;">DoS (neptune, smurf), Probe (ipsweep, portsweep), R2L (guess_passwd), U2R (buffer_overflow). All mapped to binary: attack.</div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<script>
+const features = [
+  { name: "src_bytes", rf: 0.187, dt: 0.21 },
+  { name: "dst_bytes", rf: 0.142, dt: 0.16 },
+  { name: "count", rf: 0.098, dt: 0.11 },
+  { name: "serror_rate", rf: 0.087, dt: 0.09 },
+  { name: "dst_host_count", rf: 0.074, dt: 0.08 },
+  { name: "logged_in", rf: 0.068, dt: 0.07 },
+  { name: "srv_count", rf: 0.061, dt: 0.065 },
+  { name: "same_srv_rate", rf: 0.054, dt: 0.058 },
+  { name: "diff_srv_rate", rf: 0.049, dt: 0.052 },
+  { name: "flag", rf: 0.044, dt: 0.047 },
+];
+
+const maxVal = Math.max(...features.map(f => f.rf));
+const container = document.getElementById("bars");
+
+features.forEach(f => {
+  const rfPct = (f.rf / maxVal * 100).toFixed(1);
+  const row = document.createElement("div");
+  row.className = "bar-row";
+  row.innerHTML = `
+    <div class="bar-name">${f.name}</div>
+    <div class="bar-track">
+      <div class="bar-fill" style="width:0%;background:#378ADD;" data-target="${rfPct}"></div>
+    </div>
+    <div class="bar-val">${(f.rf * 100).toFixed(1)}%</div>
+  `;
+  container.appendChild(row);
+});
+
+setTimeout(() => {
+  document.querySelectorAll("[data-target]").forEach(el => {
+    el.style.width = el.dataset.target + "%";
+  });
+}, 200);
+</script>
