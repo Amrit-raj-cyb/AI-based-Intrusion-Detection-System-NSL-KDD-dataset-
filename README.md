@@ -1,4 +1,4 @@
-# 🛡️ AI-Based Intrusion Detection System (NSL-KDD)
+#  AI-Based Intrusion Detection System (NSL-KDD)
 
 > **Subject:** Ethical Hacking & Network Security  
 > **Models:** Decision Tree · Random Forest  
@@ -6,13 +6,13 @@
 
 ---
 
-## 📌 Overview
+##  Overview
 
 This project implements a **machine learning-based Intrusion Detection System (IDS)** that classifies network traffic as either **Normal** or **Attack** using the NSL-KDD dataset. Two supervised learning models are trained and compared — Decision Tree and Random Forest — to identify malicious network activity automatically.
 
 ---
 
-## 🎯 Objectives
+##  Objectives
 
 - Load and preprocess the NSL-KDD network traffic dataset
 - Perform binary classification: **Normal** vs **Attack**
@@ -22,7 +22,7 @@ This project implements a **machine learning-based Intrusion Detection System (I
 
 ---
 
-## 📊 Results
+##  Results
 
 | Model           | Accuracy  | Precision | Recall | F1-Score |
 |-----------------|-----------|-----------|--------|----------|
@@ -33,7 +33,7 @@ Random Forest outperforms Decision Tree because it builds an **ensemble of 100 t
 
 ---
 
-## 🗂️ Project Structure
+##  Project Structure
 
 ```
 ids-nslkdd/
@@ -53,7 +53,7 @@ feature_importance.png       # Top 15 RF feature importances
 
 ---
 
-## 🧠 How It Works
+##  How It Works
 
 ### Step-by-step Pipeline
 
@@ -73,7 +73,7 @@ Load NSL-KDD → Encode Labels → Feature Engineering → Train Models → Pred
 
 ---
 
-## 📦 Dataset — NSL-KDD
+##  Dataset — NSL-KDD
 
 The **NSL-KDD** dataset is an improved version of the original KDD Cup 1999 dataset. It fixes major issues like duplicate records that caused overfitting.
 
@@ -94,7 +94,7 @@ The **NSL-KDD** dataset is an improved version of the original KDD Cup 1999 data
 
 ---
 
-## ⚙️ Setup & Installation
+##  Setup & Installation
 
 ### 1. Clone the repository
 ```bash
@@ -117,7 +117,7 @@ python ids_nslkdd.py
 
 ---
 
-## 📈 Output Visualizations
+## Output Visualizations
 
 ### Confusion Matrix
 Shows true positives, true negatives, false positives, and false negatives for both models side-by-side.
@@ -127,7 +127,7 @@ Bar chart of the top 15 most influential features identified by the Random Fores
 
 ---
 
-## 🔍 Key Concepts
+## Key Concepts
 
 **Why Random Forest over Decision Tree?**  
 A single Decision Tree is prone to overfitting — it memorizes training data. Random Forest builds many trees on random subsets and combines their votes (bagging), making it more robust and accurate.
@@ -144,7 +144,7 @@ A 2×2 table that shows how many predictions were correct vs wrong:
 
 ---
 
-## 🛠️ Tech Stack
+## Tech Stack
 
 - **Python 3.8+**
 - **pandas** — data manipulation
@@ -154,13 +154,13 @@ A 2×2 table that shows how many predictions were correct vs wrong:
 
 ---
 
-## 📄 License
+## License
 
 This project is for **educational purposes** as part of an Ethical Hacking course. Free to use and modify.
 
 ---
 
-## 👤 Author
+## Author
 
 **Amrit Raj**  
 Int.MTech CSE(Cybersecurity)  
